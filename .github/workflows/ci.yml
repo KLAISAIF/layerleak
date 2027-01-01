@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Self-scan a demo image (should flag deleted secrets)
+        run: |
+          python -m tests.fixtures demo-image.tar
+          python -m layerleak demo-image.tar --fail-on never
+          python -m layerleak demo-image.tar -f sarif -o layerleak.sarif
+      - name: Upload SARIF
+        uses: actions/upload-artifact@v4
+        with:
+          name: layerleak-sarif-${{ matrix.python-version }}
+          path: layerleak.sarif

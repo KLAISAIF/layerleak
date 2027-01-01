@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "layerleak"
+version = "0.1.0"
+description = "Find secrets left behind in Docker/OCI image layers, including deleted-but-recoverable files."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Saif Klai" },
+    { name = "Ghailen Zitouni" },
+]
+keywords = ["docker", "oci", "security", "secrets", "secret-scanning", "containers", "sast", "devsecops"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/KLAISAIF/layerleak"
+Issues = "https://github.com/KLAISAIF/layerleak/issues"
+
+[project.scripts]
+layerleak = "layerleak.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["layerleak"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
